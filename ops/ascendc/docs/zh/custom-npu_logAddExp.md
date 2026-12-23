@@ -38,4 +38,4 @@ LogAddExp(A, B) = log(exp(A) + exp(B))
 
 # 编译安装执行
 
-参考[LogAddExp 算子工程说明](../src/log_add_exp_custom/README.md)。
+参考[LogAddExp 算子工程说明](../../src/log_add_exp_custom/README.md)。

@@ -60,7 +60,7 @@ log_add_exp_custom
 
 ### 1. 环境准备
 
-参考[环境准备](../../../../docs/quick_install.md)完成环境搭建，确保 Ascend-cann-toolkit 已安装。编译前确认 `CMakePresets.json` 中的 `ASCEND_CANN_PACKAGE_PATH` 指向正确的 toolkit 安装路径。
+参考[环境准备](../../../../docs/zh/quick_install.md)完成环境搭建，确保 Ascend-cann-toolkit 已安装。编译前确认 `CMakePresets.json` 中的 `ASCEND_CANN_PACKAGE_PATH` 指向正确的 toolkit 安装路径。
 
 ### 2. 编译安装
 

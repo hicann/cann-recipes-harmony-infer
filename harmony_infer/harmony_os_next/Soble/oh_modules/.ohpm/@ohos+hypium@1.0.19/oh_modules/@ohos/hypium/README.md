@@ -1,6 +1,7 @@
 # 自动化测试框架使用介绍
 
 ## 简介
+
  OpenHarmony自动化测试框架代码部件仓arkXtest，包含单元测试框架(JsUnit)和Ui测试框架(UiTest)。
 
  单元测试框架(JsUnit)提供单元测试用例执行能力，提供用例编写基础接口，生成对应报告，用于测试系统或应用接口。
@@ -9,12 +10,14 @@
 
 ## 目录
 
-```
+```text
 arkXtest 
   |-----jsunit  单元测试框架
   |-----uitest  Ui测试框架
 ```
+
 ## 约束限制
+
 本模块首批接口从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 
 ## 单元测试框架功能特性
@@ -29,7 +32,7 @@ arkXtest
 
 ### 使用说明
 
-####  基础流程
+#### 基础流程
 
 测试用例采用业内通用语法，describe代表一个测试套， it代表一条用例。
 
@@ -72,12 +75,9 @@ export default async function abilityTest() {
 }
 ```
 
-
-
-####  断言库
+#### 断言库
 
 断言功能列表：
-
 
 | No.  | API                | 功能说明                                                     |
 | :--- | :------------------| ------------------------------------------------------------ |
@@ -294,14 +294,13 @@ export default async function abilityTest() {
 }
 ```
 
-
 #### Mock能力
 
 ##### 约束限制
 
 单元测试框架Mock能力从npm包[1.0.1版本](https://repo.harmonyos.com/#/cn/application/atomService/@ohos%2Fhypium)开始支持，需修改源码工程中package.info中配置依赖npm包版本号后使用。
 
--  **接口列表：**
+- **接口列表：**
 
 | No. | API | 功能说明 |
 | --- | --- | --- |
@@ -328,7 +327,7 @@ export default async function abilityTest() {
 | 21 | ignoreMock(obj, method) | 使用ignoreMock可以还原obj对象中被mock后的函数，对被mock后的函数有效。 |
 | 22 | clearAll() | 用例执行完毕后，进行数据和内存清理。 |
 
--  **使用示例：**
+- **使用示例：**
 
 用户可以通过以下方式进行引入mock模块进行测试用例编写：
 
@@ -380,6 +379,7 @@ export default function ActsAbilityTest() {
     });
 }
 ```
+
 - **须知：**
 `when(mockfunc)('test').afterReturn('1');`
 这句代码中的`('test')`是mock后的函数需要传递的匹配参数，目前支持一个参数
@@ -434,7 +434,6 @@ export default function ActsAbilityTest() {
 ```
 
 **示例3： 设定参数类型为any ，即接受任何参数（undefine和null除外）的使用**
-
 
 - **须知：**
 需要引入ArgumentMatchers类，即参数匹配器，例如：ArgumentMatchers.any
@@ -549,6 +548,7 @@ export default function ActsAbilityTest() {
 ```
 
 **示例5： 设定参数类型为matchRegexs（Regex）等 的使用**
+
 ```javascript
 import {describe, expect, it, MockKit, when, ArgumentMatchers} from '@ohos/hypium';
 
@@ -594,6 +594,7 @@ export default function ActsAbilityTest() {
 ```
 
 **示例6： 验证功能 Verify函数的使用**
+
 ```javascript
 import {describe, expect, it, MockKit, when} from '@ohos/hypium';
 
@@ -647,6 +648,7 @@ export default function ActsAbilityTest() {
 ```
 
 **示例7：  ignoreMock(obj, method) 忽略函数的使用**
+
 ```javascript
 import {describe, expect, it, MockKit, when, ArgumentMatchers} from '@ohos/hypium';
 
@@ -747,7 +749,6 @@ export default function ActsAbilityTest() {
     });
 }
 ```
-
 
 **示例9：  afterThrow(msg) 函数的使用**
 
@@ -859,7 +860,6 @@ export default function ActsAbilityTest() {
 }
 ```
 
-
 **示例12：verify times函数的使用（验证函数调用次数）**
 
 ```javascript
@@ -900,7 +900,6 @@ export default function ActsAbilityTest() {
     });
 }
 ```
-
 
 **示例13：  verify atLeast 函数的使用 （验证函数调用次数）**
 
@@ -957,28 +956,28 @@ export default function ActsAbilityTest() {
 
 ```json
 {
-	"suites": [{
-		"describe": ["actsAbilityTest"],
-		"stress": 2,
-		"params": {
-			"suiteParams1": "suiteParams001",
-			"suiteParams2": "suiteParams002"
-		},
-		"items": [{
-			"it": "testDataDriverAsync",
-			"stress": 2,
-			"params": [{
-				"name": "tom",
-				"value": 5
-			}, {
-				"name": "jerry",
-				"value": 4
-			}]
-		}, {
-			"it": "testDataDriver",
-			"stress": 3
-		}]
-	}]
+ "suites": [{
+  "describe": ["actsAbilityTest"],
+  "stress": 2,
+  "params": {
+   "suiteParams1": "suiteParams001",
+   "suiteParams2": "suiteParams002"
+  },
+  "items": [{
+   "it": "testDataDriverAsync",
+   "stress": 2,
+   "params": [{
+    "name": "tom",
+    "value": 5
+   }, {
+    "name": "jerry",
+    "value": 4
+   }]
+  }, {
+   "it": "testDataDriver",
+   "stress": 3
+  }]
+ }]
 }
 ```
 
@@ -1026,9 +1025,10 @@ export default function abilityTest() {
     });
 }
 ```
+
 #### 专项能力
 
-该项能力需通过在cmd窗口中输入aa test命令执行触发，并通过设置执行参数触发不同功能。另外，测试应用模型与编译方式不同，对应的aa test命令也不同，具体可参考[自动化测试框架使用指导](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/application-test/arkxtest-guidelines.md#cmd%E6%89%A7%E8%A1%8C)
+该项能力需通过在cmd窗口中输入aa test命令执行触发，并通过设置执行参数触发不同功能。另外，测试应用模型与编译方式不同，对应的aa test命令也不同。
 
 - **筛选能力**
 
@@ -1201,11 +1201,10 @@ import {Driver,ON,Component,Uiwindow,MatchPattern} from '@ohos.UiTest'
 ```
 
 > 须知
+>
 > 1. `On`类提供的接口全部是同步接口，使用者可以使用`builder`模式链式调用其接口构造控件筛选条件。
 > 2. `Driver`和`Component`类提供的接口全部是异步接口(`Promise`形式)，**需使用`await`语法**。
 > 3. Ui测试用例均需使用**异步**语法编写用例，需遵循单元测试框架异步用例编写规范。
-
-   
 
 在测试用例文件中import `On/Driver/Component`类，然后调用API接口编写测试用例。
 
@@ -1236,15 +1235,15 @@ export default async function abilityTest() {
 
 | No.  | API                                                             | 功能描述               |
 | ---- |-----------------------------------------------------------------| ---------------------- |
-| 1    | create():Promise<Driver>                                        | 静态方法，构造Driver。 |
-| 2    | findComponent(on:On):Promise<Component>                         | 查找匹配控件。         |
-| 3    | pressBack():Promise<void>                                       | 单击BACK键。           |
-| 4    | click(x:number, y:number):Promise<void>                         | 基于坐标点的单击。      |
-| 5    | swipe(x1:number, y1:number, x2:number, y2:number):Promise<void> | 基于坐标点的滑动。      |
-| 6    | assertComponentExist(on:On):Promise<void>                       | 断言匹配的控件存在。     |
-| 7    | delayMs(t:number):Promise<void>                                 | 延时。                 |
-| 8    | screenCap(s:path):Promise<void>                                 | 截屏。                 |
-| 9    | findWindow(filter: WindowFilter): Promise<UiWindow>             | 查找匹配窗口。         |
+| 1    | `create():Promise<Driver>`                                        | 静态方法，构造Driver。 |
+| 2    | `findComponent(on:On):Promise<Component>`                         | 查找匹配控件。         |
+| 3    | `pressBack():Promise<void>`                                       | 单击BACK键。           |
+| 4    | `click(x:number, y:number):Promise<void>`                         | 基于坐标点的单击。      |
+| 5    | `swipe(x1:number, y1:number, x2:number, y2:number):Promise<void>` | 基于坐标点的滑动。      |
+| 6    | `assertComponentExist(on:On):Promise<void>`                       | 断言匹配的控件存在。     |
+| 7    | `delayMs(t:number):Promise<void>`                                 | 延时。                 |
+| 8    | `screenCap(s:path):Promise<void>`                                 | 截屏。                 |
+| 9    | `findWindow(filter: WindowFilter):Promise<UiWindow>`             | 查找匹配窗口。         |
 
 其中assertComponentExist接口是断言API，用于断言当前界面存在目标控件；如果控件不存在，该API将抛出JS异常，使当前测试用例失败。
 
@@ -1267,7 +1266,7 @@ export default async function abilityTest() {
 }
 ```
 
-`Driver`完整的API列表请参考[API文档](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts)及[示例文档说明](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis/js-apis-uitest.md#driver9)。
+`Driver`完整的API列表请参考[API文档](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts)及[示例文档说明](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-test-kit/js-apis-uitest.md#driver9)。
 
 ### On使用说明
 
@@ -1281,7 +1280,7 @@ Ui测试框架通过`On`类提供了丰富的控件特征描述API，用来匹�
 |-----|------------------------------------|----------------------------|
 | 1   | id(i:string):On                    | 指定控件id。                    |
 | 2   | text(t:string, p?:MatchPattern):On | 指定控件文本，可指定匹配模式。            |
-| 3   | type(t:string)):On                 | 指定控件类型。                    |
+| 3   | type(t:string):On                 | 指定控件类型。                    |
 | 4   | enabled(e:bool):On                 | 指定控件使能状态。                  |
 | 5   | clickable(c:bool):On               | 指定控件可单击状态。                 |
 | 6   | longClickable(l:bool):On           | 指定控件可长按状态。                 |
@@ -1295,7 +1294,7 @@ Ui测试框架通过`On`类提供了丰富的控件特征描述API，用来匹�
 
 其中，`text`属性支持{`MatchPattern.EQUALS`，`MatchPattern.CONTAINS`，`MatchPattern.STARTS_WITH`，`MatchPattern.ENDS_WITH`}四种匹配模式，缺省使用`MatchPattern.EQUALS`模式。
 
-`On`完整的API列表请参考[API文档](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts)及[示例文档说明](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis/js-apis-uitest.md#on9)。
+`On`完整的API列表请参考[API文档](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts)及[示例文档说明](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-test-kit/js-apis-uitest.md#on9)。
 
 #### 控件绝对定位
 
@@ -1321,7 +1320,7 @@ let txt = await driver.findComponent(ON.text("hello", MatchPattern.CONTAINS))
 
 通过向`On.text()`方法传入第二个参数`MatchPattern.CONTAINS`来指定文本匹配规则；默认规则是`MatchPattern.EQUALS`，即目标控件text属性必须严格等于给定值。
 
-####  控件相对定位
+#### 控件相对定位
 
 **示例代码1**：查找位于文本控件`Item3_3`后面的，id是`Id_switch`的Switch控件。
 
@@ -1341,17 +1340,17 @@ let switch = await driver.findComponent(ON.id(Id_switch).isAfter(ON.text("Item3_
 
 | No. | API                                | 功能描述                       |
 |-----|------------------------------------|----------------------------|
-| 1   | click():Promise<void>              | 单击该控件。                     |
-| 2   | inputText(t:string):Promise<void>  | 向控件中输入文本(适用于文本框控件)。        |
-| 3   | scrollSearch(s:On):Promise<Component>   | 在该控件上滑动查找目标控件(适用于List等控件)。 |
-| 4   | scrollToTop(s:number):Promise<void>    | 滑动到该控件顶部(适用于List等控件)。      |
-| 5   | scrollTobottom(s:number):Promise<void> | 滑动到该控件底部(适用于List等控件)。      |
-| 6   | getText():Promise<string>          | 获取控件text。                  |
-| 7   | getId():Promise<number>            | 获取控件id。                    |
-| 8   | getType():Promise<string>          | 获取控件类型。                    |
-| 9   | isEnabled():Promise<bool>          | 获取控件使能状态。                  |
+| 1   | `click():Promise<void>`              | 单击该控件。                     |
+| 2   | `inputText(t:string):Promise<void>`  | 向控件中输入文本(适用于文本框控件)。        |
+| 3   | `scrollSearch(s:On):Promise<Component>`   | 在该控件上滑动查找目标控件(适用于List等控件)。 |
+| 4   | `scrollToTop(s:number):Promise<void>`    | 滑动到该控件顶部(适用于List等控件)。      |
+| 5   | `scrollTobottom(s:number):Promise<void>` | 滑动到该控件底部(适用于List等控件)。      |
+| 6   | `getText():Promise<string>`          | 获取控件text。                  |
+| 7   | `getId():Promise<number>`            | 获取控件id。                    |
+| 8   | `getType():Promise<string>`          | 获取控件类型。                    |
+| 9   | `isEnabled():Promise<bool>`          | 获取控件使能状态。                  |
 
-`Component`完整的API列表请参考[API文档](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts)及[示例文档说明](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis/js-apis-uitest.md#component9)。
+`Component`完整的API列表请参考[API文档](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts)及[示例文档说明](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-test-kit/js-apis-uitest.md#component9)。
 
 **示例代码1**：单击控件。
 
@@ -1381,6 +1380,7 @@ expect(found).assertTrue()
 let editText = await driver.findComponent(ON.type('InputText'))
 await editText.inputText("user_name")
 ```
+
 ### UiWindow使用说明
 
 `UiWindow`类代表了Ui界面上的一个窗口，一般是通过`Driver.findWindow(WindowFilter)`方法查找到的。通过该类的实例，用户可以获取窗口属性，并进行窗口拖动、调整窗口大小等操作。
@@ -1389,15 +1389,15 @@ await editText.inputText("user_name")
 
 | No.  | API                                                          | 功能描述                                           |
 | ---- | ------------------------------------------------------------ | -------------------------------------------------- |
-| 1    | getBundleName(): Promise<string>                             | 获取窗口所属应用包名。                             |
-| 2    | getTitle(): Promise<string>                                  | 获取窗口标题信息。                                 |
-| 3    | focus(): Promise<bool>                                       | 使得当前窗口获取焦点。                             |
-| 4    | moveTo(x: number, y: number): Promise<bool>                  | 将当前窗口移动到指定位置（适用于支持移动的窗口）。 |
-| 5    | resize(wide: number, height: number, direction: ResizeDirection): Promise<bool> | 调整窗口大小（适用于支持调整大小的窗口）。         |
-| 6    | split(): Promise<bool>                                       | 将窗口模式切换为分屏模式(适用于支持分屏的窗口)。   |
-| 7    | close(): Promise<bool>                                       | 关闭当前窗口。                                     |
+| 1    | `getBundleName(): Promise<string>`                             | 获取窗口所属应用包名。                             |
+| 2    | `getTitle(): Promise<string>`                                  | 获取窗口标题信息。                                 |
+| 3    | `focus(): Promise<bool>`                                       | 使得当前窗口获取焦点。                             |
+| 4    | `moveTo(x: number, y: number): Promise<bool>`                  | 将当前窗口移动到指定位置（适用于支持移动的窗口）。 |
+| 5    | `resize(wide: number, height: number, direction: ResizeDirection): Promise<bool>` | 调整窗口大小（适用于支持调整大小的窗口）。         |
+| 6    | `split(): Promise<bool>`                                       | 将窗口模式切换为分屏模式(适用于支持分屏的窗口)。   |
+| 7    | `close(): Promise<bool>`                                       | 关闭当前窗口。                                     |
 
-`UiWindow`完整的API列表请参考[API文档](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts)及[示例文档说明](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis/js-apis-uitest.md#uiwindow9)。
+`UiWindow`完整的API列表请参考[API文档](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts)及[示例文档说明](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-test-kit/js-apis-uitest.md#uiwindow9)。
 
 **示例代码1**：获取窗口属性。
 
@@ -1428,6 +1428,7 @@ await window.close()
 >```shell
 > hdc shell param set persist.ace.testmode.enabled 1
 >```
+>
 ### UI测试框架自构建方式
 
 > Ui测试框架在OpenHarmony-3.1-Release版本中未随版本编译，需手动处理，请参考[3.1-Release版本使用指导](https://gitee.com/openharmony/testfwk_arkxtest/blob/OpenHarmony-3.1-Release/README_zh.md#%E6%8E%A8%E9%80%81ui%E6%B5%8B%E8%AF%95%E6%A1%86%E6%9E%B6%E8%87%B3%E8%AE%BE%E5%A4%87)。
@@ -1439,6 +1440,7 @@ await window.close()
 ```shell
 ./build.sh --product-name rk3568 --build-target uitestkit
 ```
+
 #### 推送位置
 
 ```shell
@@ -1463,4 +1465,3 @@ hdc shell chmod +x /system/bin/uitest
 | 4.0.1.3 | 1、示例代码更新<br />2、滑动控件进行滑动查找、滑动到尾部/顶部功能优化 |
 | 4.0.1.4 | 1、可选参数传入undefined时，当作默认值处理                   |
 | 4.0.2.0 | 1、支持监听toast和dialog控件出现，使用callback的形式返回结果。 |
-}

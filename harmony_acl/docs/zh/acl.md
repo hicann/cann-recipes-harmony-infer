@@ -1,4 +1,5 @@
 # 基本接口设计
+
 ## 1、 初始化/去初始化
 
 | 函数原型 | aclError aclInit(const char *configPath) |
@@ -30,7 +31,6 @@
 | 使用说明 | 获取的编译后对象可以在加载时直接使用 |
 | 注意事项 | 入参为om模型 |
 
-
 | 函数原型 | graphStatus aclgrphBuildModelFromData(const void *graph_data, size_t graph_size, const std::map<AscendString, AscendString> &build_options, aclmdlModel **model) |
 |---------| ------------------------------------------|
 | 函数功能 | 编译模型缓存， 获取编译后的对象指针 |
@@ -43,7 +43,7 @@
 | 函数原型 | graphStatus aclgrphSaveModel(const char_t *output_file, const aclmdlModel* model) |
 |---------| ------------------------------------------|
 | 函数功能 | 保存编译后的模型 |
-| 输入说明 | const char_t *output_file保存的模型文件，aclmdlModel *model 编译后的对象 |
+| 输入说明 | const char_t *output_file保存的模型文件，aclmdlModel*model 编译后的对象 |
 | 输出说明 | NA |
 | 返回值说明 | graphStatus, 成功返回GRAPH_SUCCESS，失败返回GRAPH_FAILED|
 | 使用说明 | 将获取的编译后对象保存到模型文件内 |
@@ -58,7 +58,6 @@
 | 使用说明 | 将获取的编译后对象保存到模型缓存内 |
 | 注意事项 | NA |
 
-
 build option支持的参数
 
 | 参数 | 值 |
@@ -69,17 +68,16 @@ build option支持的参数
 
 ## 3、 模型加载
 
-| 函数原型 | aclError aclmdlLoadFromModel(const aclmdlModel *model, const aclmdlConfigHandle *handle, uint32_t *modelId) |
+| 函数原型 | aclError aclmdlLoadFromModel(const aclmdlModel *model, const aclmdlConfigHandle*handle, uint32_t *modelId) |
 |---------| ------------------------------------------|
 | 函数功能 | 模型加载 |
-| 输入说明 | const aclmdlModel *model编译后的对象，const aclmdlConfigHandle *handle配置参数 |
+| 输入说明 | const aclmdlModel *model编译后的对象，const aclmdlConfigHandle*handle配置参数 |
 | 输出说明 | unint32_t *modelld模型标识id |
 | 返回值说明 | aclError成功返回ACL_SUCCESS, 失败返回ACL_ERROR_INVALID_PARAM |
 | 使用说明 | 用编译后的模型，不序列化直接加载 |
 | 注意事项 | NA |
 
-
-| 函数原型 | aclError aclmdlLoadFromFile(const char *modelPath, uint32_t *modelId) |
+| 函数原型 | aclError aclmdlLoadFromFile(const char *modelPath, uint32_t*modelId) |
 |---------| ------------------------------------------|
 | 函数功能 | 模型加载 |
 | 输入说明 | const char *modelPath模型路径 |
@@ -88,7 +86,7 @@ build option支持的参数
 | 使用说明 | 从文件加载模型 |
 | 注意事项 | NA |
 
-| 函数原型 | aclError aclmdlLoadFromMem(const void *model, size_t modelSize, uint32_t *modelId) |
+| 函数原型 | aclError aclmdlLoadFromMem(const void *model, size_t modelSize, uint32_t*modelId) |
 |---------| ------------------------------------------|
 | 函数功能 | 模型加载 |
 | 输入说明 | const void *model模型数据内存地址，size_t modelSize模型数据内存大小 |
@@ -97,7 +95,7 @@ build option支持的参数
 | 使用说明 | 用编译后的模型，不序列化直接加载 |
 | 注意事项 | NA |
 
-| 函数原型 | aclError aclmdlLoadWithConfig(const aclmdlConfigHandle *handle, uint32_t *modelId)) |
+| 函数原型 | aclError aclmdlLoadWithConfig(const aclmdlConfigHandle *handle, uint32_t*modelId)) |
 |---------| ------------------------------------------|
 | 函数功能 | 模型加载 |
 | 输入说明 | const aclmdlConfigHandle *handle配置参数 |
@@ -117,10 +115,10 @@ build option支持的参数
 | 使用说明 | NA |
 | 注意事项 | NA |
 
-| 函数原型 | aclError aclmdlSetConfigOpt(aclmdlConfigHandle *handle, aclmdlConfigAttr attr, const void *attrValue, size_t valueSize)  |
+| 函数原型 | aclError aclmdlSetConfigOpt(aclmdlConfigHandle *handle, aclmdlConfigAttr attr, const void*attrValue, size_t valueSize)  |
 |---------| ------------------------------------------|
 | 函数功能 | 动态设置配置信息 |
-| 输入说明 | const aclmdlConfigHandle *handle配置参数， aclmdlConfigAttr attr 需要设置的属性， conat void *attrValue指向属性的指针， size_t valueSize value部分数据长度 |
+| 输入说明 | const aclmdlConfigHandle *handle配置参数， aclmdlConfigAttr attr 需要设置的属性， conat void*attrValue指向属性的指针， size_t valueSize value部分数据长度 |
 | 输出说明 | NA  |
 | 返回值说明 | aclError成功返回ACL_SUCCESS, 失败返回ACL_ERROR_INVALID_PARAM  |
 | 使用说明 | 将配置信息添加到对象内 |
@@ -129,7 +127,7 @@ build option支持的参数
 | 函数原型 | void aclmdlSetConfigs (uint32_t modelld, const aclmdlConfigHandle *handle)   |
 |---------| ------------------------------------------|
 | 函数功能 | 动态设置配置信息 |
-| 输入说明 | unint32_t *modelld模型标识id, const aclmdlConfigHandle *handle配置参数 |
+| 输入说明 | unint32_t *modelld模型标识id, const aclmdlConfigHandle*handle配置参数 |
 | 输出说明 | NA  |
 | 返回值说明 | NA   |
 | 使用说明 | 指明模型使用的配置信息 |
@@ -140,7 +138,7 @@ aclmdlConfigHandles端侧仅支持这些配置：
 | 参数 | 值 |
 |---------| ------------------------------------------|
 | ACL_MDL_PRIORITY_INT32  | 模型执行的优先级，数字越小优先级越高，取值[0,7], 可选项。 默认值为0 |
-| ACL_MDL_LOAD_TYPE_SIZET | 模型加载方式，端侧支持ACL_MDL_ LOAD _FROM _Fl LE （从文件加载）和ACL_MDL_LOAD_FROM_MEM（从内存加载） |
+| ACL_MDL_LOAD_TYPE_SIZET | 模型加载方式，端侧支持ACL_MDL_ LOAD _FROM_Fl LE （从文件加载）和ACL_MDL_LOAD_FROM_MEM（从内存加载） |
 | ACL_MDL_PATH_PTR | 离线模型文件路径的指针，如果选择从文件加载模型，则该选项必选 |
 | ACL_MDL_MEM_ADDR_PTR | 模型在内存中的起始地址，如果选择从内存加载模型，则该选项必选 |
 | ACL_MDL_MEM_SIZET | 模型在内存中的大小，如果选择从内存加载模型，则该选项必选，与ACL_MDL_MEM_ADDR_PTR选项配合使用 |
@@ -155,7 +153,6 @@ aclmdlConfigHandles端侧仅支持这些配置：
 | 返回值说明 | 返回aclmdlDesc类型的指针 |
 | 使用说明 | NA |
 | 注意事项 | NA |
-
 
 | 函数原型 | aclError aclmdlGetDesc(aclmdlDesc *modelDesc, uint32_t modelId)   |
 |---------| ------------------------------------------|
@@ -220,7 +217,7 @@ aclmdlConfigHandles端侧仅支持这些配置：
 | 使用说明 | NA |
 | 注意事项 | NA |
 
-| 函数原型 | aclDataBuffer* aclCreateDataBuffer(void *data, size_t size)  |
+| 函数原型 | aclDataBuffer*aclCreateDataBuffer(void*data, size_t size)  |
 |---------| ------------------------------------------|
 | 函数功能 | 创建aclDataBuffer类型的数据，该数据类型用于描述内存地址、大小等内存信息 |
 | 输入说明 | void *data存放数据内存地址的指针。 该内存需调用aclrtMalloc申请，端侧不支持data为空, size_t size内存大小单位Byte |
@@ -256,10 +253,10 @@ aclmdlConfigHandles端侧仅支持这些配置：
 | 使用说明 | NA |
 | 注意事项 | NA |
 
-| 函数原型 | aclError aclmdlAddDatasetBuffer(aclmdlDataset *dataset, aclDataBuffer *dataBuffer)   |
+| 函数原型 | aclError aclmdlAddDatasetBuffer(aclmdlDataset *dataset, aclDataBuffer*dataBuffer)   |
 |---------| ------------------------------------------|
 | 函数功能 | 向aclmdlDataset中增加aclDataBuffer |
-| 输入说明 | aclmdlDataset *dataset待增加dataset容器，aclDataBuffer *dataBuffer待增加的dataBuffer地址指针 |
+| 输入说明 | aclmdlDataset *dataset待增加dataset容器，aclDataBuffer*dataBuffer待增加的dataBuffer地址指针 |
 | 输出说明 | NA  |
 | 返回值说明 | aclError成功返回ACL_SUCCESS, 失败返回ACL_ERROR_INVALID_PARAM |
 | 使用说明 | NA |
@@ -267,27 +264,27 @@ aclmdlConfigHandles端侧仅支持这些配置：
 
 ## 6、 同步推理， 模型卸载
 
-| 函数原型 | aclError aclmdlExecute(uint32_t modelId, const aclmdlDataset *input, aclmdlDataset *output)  |
+| 函数原型 | aclError aclmdlExecute(uint32_t modelId, const aclmdlDataset *input, aclmdlDataset*output)  |
 |---------| ------------------------------------------|
 | 函数功能 | 同步推理 |
-| 输入说明 | uint32_t modelld模型标识，const aclmdlDataset *input 模型推理的输入数据的指针，aclmdlDataset *output模型推理输出数据的指针。|
+| 输入说明 | uint32_t modelld模型标识，const aclmdlDataset *input 模型推理的输入数据的指针，aclmdlDataset*output模型推理输出数据的指针。|
 | 输出说明 | NA  |
 | 返回值说明 | aclError成功返回ACL_SUCCESS, 失败返回ACL_ERROR_INVALID_PARAM   |
 | 使用说明 | NA |
 | 注意事项 | NA |
 
-| 函数原型 | aclError aclmdlSetInputDynamicDims(uint32_t modelId, aclmdlDataset *dataset, size_t index, const aclmdlIODims *dims)   |
+| 函数原型 | aclError aclmdlSetInputDynamicDims(uint32_t modelId, aclmdlDataset *dataset, size_t index, const aclmdlIODims*dims)   |
 |---------| ------------------------------------------|
 | 函数功能 | 动态修改推理时的输入数据 |
-| 输入说明 | uint32_t modelld模型标识，aclmdlDataset *dataset输入数据的指针，size_t index标识动态维度的输入index，const aclmdllODims *dims具体某一档上的所有维度信息的指针。 |
+| 输入说明 | uint32_t modelld模型标识，aclmdlDataset *dataset输入数据的指针，size_t index标识动态维度的输入index，const aclmdllODims*dims具体某一档上的所有维度信息的指针。 |
 | 输出说明 | NA  |
 | 返回值说明 | aclError成功返回ACL_SUCCESS, 失败返回ACL_ERROR_INVALID_PARAM |
 | 使用说明 | NA |
 | 注意事项 | NA |
 
-
 ## 7、 aipp图像预处理
-详细参数规格参考 https://developer.huawei.com/consumer/cn/doc/hiai-Guides/aipp-parameters-0000001053445646
+
+详细参数规格参考 <https://developer.huawei.com/consumer/cn/doc/hiai-Guides/aipp-parameters-0000001053445646>
 
 | 函数原型 | aclmdlAIPP* aclmdlCreateAIPP(uint64_t batchSize)  |
 |---------| ------------------------------------------|
@@ -306,7 +303,6 @@ aclmdlConfigHandles端侧仅支持这些配置：
 | 返回值说明 | 成功返回ACL_SUCCESS, 失败返回ACL_ERROR_INVALID_PARAM |
 | 使用说明 | NA |
 | 注意事项 | NA |
-
 
 | 函数原型 | aclError aclmdlGetAippDataSize(uint64_t batchSize, size_t *size)   |
 |---------| ------------------------------------------|
@@ -344,7 +340,6 @@ aclmdlConfigHandles端侧仅支持这些配置：
 | 使用说明 | NA |
 | 注意事项 | NA |
 
-
 | 函数原型 | aclError aclmdlSetAIPPRbuvSwapSwitch(aclmdlAIPP *aippParmsSet, int8_t rbuvSwapSwitch)   |
 |---------| ------------------------------------------|
 | 函数功能 | 设置RB/UV通道交换的aipp参数 |
@@ -353,7 +348,6 @@ aclmdlConfigHandles端侧仅支持这些配置：
 | 返回值说明 | aclError成功返回ACL_SUCCESS, 失败返回ACL_ERROR_INVALID_PARAM |
 | 使用说明 | NA |
 | 注意事项 | NA |
-
 
 | 函数原型 | aclError aclmdlSetAIPPAxSwapSwitch(aclmdlAIPP *aippParmsSet, int8_t axSwapSwitch)   |
 |---------| ------------------------------------------|
@@ -373,7 +367,6 @@ aclmdlConfigHandles端侧仅支持这些配置：
 | 使用说明 | NA |
 | 注意事项 | NA |
 
-
 | 函数原型 | aclError aclmdlSetAIPPCropParams(aclmdlAIPP *aippParmsSet, int8_t cropSwitch, int32_t cropStartPosW, int32_t cropStartPosH, int32_t cropSizeW, int32_t cropSizeH, uint64_t batchIndex)   |
 |---------| ------------------------------------------|
 | 函数功能 | 设置图片缩放的aipp参数 |
@@ -382,7 +375,6 @@ aclmdlConfigHandles端侧仅支持这些配置：
 | 返回值说明 | aclError成功返回ACL_SUCCESS, 失败返回ACL_ERROR_INVALID_PARAM |
 | 使用说明 | NA |
 | 注意事项 | NA |
-
 
 | 函数原型 | aclError aclmdlSetAIPPPaddingParams(aclmdlAIPP *aippParmsSet, int8_t paddingSwitch, int32_t paddingSizeTop, int32_t paddingSizeBottom, int32_t paddingSizeLeft, int32_t paddingSizeRight, uint64_t batchIndex)  |
 |---------| ------------------------------------------|
@@ -393,7 +385,6 @@ aclmdlConfigHandles端侧仅支持这些配置：
 | 使用说明 | NA |
 | 注意事项 | NA |
 
-
 | 函数原型 | aclError aclmdlSetAIPPDtcPixelMean(aclmdlAIPP *aippParmsSet, int16_t dtcPixelMeanChn0, int16_t dtcPixelMeanChn1, int16_t dtcPixelMeanChn2, int16_t dtcPixelMeanChn3, uint64_t batchIndex)  |
 |---------| ------------------------------------------|
 | 函数功能 | 设置图片数据类型转换的aipp参数 |
@@ -402,7 +393,6 @@ aclmdlConfigHandles端侧仅支持这些配置：
 | 返回值说明 | aclError成功返回ACL_SUCCESS, 失败返回ACL_ERROR_INVALID_PARAM |
 | 使用说明 | NA |
 | 注意事项 | NA |
-
 
 | 函数原型 | aclError aclmdlSetAIPPDtcPixelMin(aclmdlAIPP *aippParmsSet, float dtcPixelMinChn0, float dtcPixelMinChn1, float dtcPixelMinChn2, float dtcPixelMinChn3, uint64_t batchIndex)  |
 |---------| ------------------------------------------|
@@ -413,7 +403,6 @@ aclmdlConfigHandles端侧仅支持这些配置：
 | 使用说明 | NA |
 | 注意事项 | NA |
 
-
 | 函数原型 | aclError aclmdlSetAIPPPixelVarReci(aclmdlAIPP *aippParmsSet, float dtcPixelVarReciChn0, float dtcPixelVarReciChn1, float dtcPixelVarReciChn2, float dtcPixelVarReciChn3, uint64_t batchIndex)  |
 |---------| ------------------------------------------|
 | 函数功能 | 设置图片数据类型转换的aipp参数 |
@@ -423,8 +412,7 @@ aclmdlConfigHandles端侧仅支持这些配置：
 | 使用说明 | NA |
 | 注意事项 | NA |
 
-
-| 函数原型 | aclError aclmdlSetAIPPByInputIndex(uint32_t modelId, aclmdlDataset *dataset, size_t index, const aclmdlAIPP *aippParmSet)  |
+| 函数原型 | aclError aclmdlSetAIPPByInputIndex(uint32_t modelId, aclmdlDataset *dataset, size_t index, const aclmdlAIPP*aippParmSet)  |
 |---------| ------------------------------------------|
 | 函数功能 | 设置aipp参数到指定模型输入 |
 | 输入说明 | modelId 指定的模型，index 输入index，aippParmsSet 待设置aipp参数地址 |
@@ -433,8 +421,8 @@ aclmdlConfigHandles端侧仅支持这些配置：
 | 使用说明 | NA |
 | 注意事项 | NA |
 
-
 ## 代码调用示例
+
 ```C++
 #include <iostream>
 #include <fstream>

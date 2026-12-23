@@ -46,8 +46,9 @@ $$
 # 支持的产品型号
 
 本样例支持如下产品型号：
+
 - Kirin 9020 处理器系列产品
 
 # 编译安装执行
 
-参考 [ascendc 算子工程编译部署](../src/README.md)，或本算子工程下的 [README](../src/gather_dequant_int8_custom/README.md)。
+参考 [ascendc 算子工程编译部署](../../src/README.md)，或本算子工程下的 [README](../../src/gather_dequant_int8_custom/README.md)。

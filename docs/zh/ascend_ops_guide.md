@@ -1,9 +1,6 @@
-# 昇腾算子开发环境配置与编译指南
-
-
+# 算子开发环境配置与编译指南
 
 ## 1.环境准备
-
 
 ### 1.1安装CANN包
 
@@ -11,11 +8,7 @@ CANN（Compute Architecture for Neural Networks）是昇腾AI计算引擎，提�
 
 #### 1.1.1获取安装包
 
-从华为云镜像仓库下载对应版本的CANN包（可自行选择日期）：
-
-```
-https://ascend.devcloud.huaweicloud.com/artifactory/cann-run-mirror/software/legacy/
-```
+从华为云镜像仓库下载对应版本的[CANN包](https://ascend.devcloud.huaweicloud.com/artifactory/cann-run-mirror/software/legacy/)（可自行选择日期）。
 
 根据目标硬件平台下载相应版本：
 
@@ -25,7 +18,6 @@ https://ascend.devcloud.huaweicloud.com/artifactory/cann-run-mirror/software/leg
 | `${arch}`                |CPU架构（`aarch64`或`x86_64`）|
 | `${soc_name}`            |NPU型号名称（如`910b`）|
 | `${install_path}`        |指定安装路径，ops包需与toolkit包安装至相同路径；root用户默认安装至`/usr/local/Ascend`|
-
 
 #### 1.1.2安装CANN Toolkit包
 
@@ -42,7 +34,6 @@ chmod +x Ascend-cann-toolkit_${cann_version}_linux-${arch}.run
 
 Ops包提供算子运动时的动态库依赖。**注意**：若仅进行算子编译（不运行），可跳过此步骤。
 
-
 ```bash
 # 赋予可执行权限
 chmod +x Ascend-cann-${soc_name}-ops_${cann_version}_linux-${arch}.run
@@ -56,9 +47,7 @@ chmod +x Ascend-cann-${soc_name}-ops_${cann_version}_linux-${arch}.run
 source ${install_path}/cann/set_env.sh  # cann 为 cann-${cann_version} 的软链，二者等价
 ```
 
-
 ---
-
 
 ### 1.2下载源码
 
@@ -72,12 +61,9 @@ cd ops-math
 
 以下依赖安装、编译和样例命令均在 `ops-math` 仓库根目录执行；该目录提供 `install_deps.sh`、`requirements.txt` 和 `build.sh`。
 
-
 ---
 
-
 ### 1.3安装依赖
-
 
 #### 1.3.1安装系统依赖
 
@@ -89,19 +75,15 @@ bash install_deps.sh
 
 >**说明**：若脚本不支持当前操作系统，请参考脚本内容自行适配。
 
-
 #### 1.3.2安装Python依赖
 
 ```bash
 pip3 install -r requirements.txt
 ```
 
-
 ---
 
-
 ## 2.编译KirinX90平台is_finite算子
-
 
 在项目根目录下执行编译命令：
 
@@ -113,7 +95,7 @@ bash build.sh --pkg --soc=KirinX90 --ops=is_finite -j16
 
 ### 2.1已知问题与解决方案
 
-**问题描述**：当前Kirin代码未适配图灵架构（Turing）,直接编译会遇到错误。
+**问题描述**：当前Kirin代码未适配图灵架构（Turing），直接编译会遇到错误。
 
 **解决方案**：需额外安装`kirin-bisheng`子包。
 
@@ -131,12 +113,9 @@ cd ./path/run_package/
 ./cann-bisheng-compiler_9.2.0_linux-x86_64.run --full --quiet --install-path=${install_path}
 ```
 
-
 ---
 
-
 ## 3.安装编译产物
-
 
 将编译生成的算子包安装至目标环境：
 
@@ -144,12 +123,9 @@ cd ./path/run_package/
 ./build_out/cann-ops-math-custom_linux-x86_64.run
 ```
 
-
 ---
 
-
 ## 4.配置环境变量
-
 
 ```bash
 export LD_LIBRARY_PATH=${ASCEND_HOME_PATH}/opp/vendors/custom_math/op_api/lib:${LD_LIBRARY_PATH}
@@ -157,23 +133,17 @@ export LD_LIBRARY_PATH=${ASCEND_HOME_PATH}/opp/vendors/custom_math/op_api/lib:${
 
 >**说明**：`${ASCEND_HOME_PATH}`应替换为CANN实际安装路径。
 
-
 ---
 
-
 ## 5.执行算子样例
-
 
 ```bash
 bash build.sh --run_example is_finite eager cust --vendor_name=custom
 ```
 
-
 ---
 
-
 ## 6.生成单算子OMC模型
-
 
 使用`atc`工具将算子模型转换为适配目标硬件的OMC格式：
 
@@ -190,12 +160,9 @@ atc --singleop=is_finite_3_6_5_float16.singleop_json --soc_version=KirinX90 --ou
 | `--output`               |输出模型文件目录|
 | `--op_debug_level`       |调试级别（0-3）|
 
-
 ---
 
-
 ## 7.使用HAP在KirinX90设备上进行推理
-
 
 ### 7.1安装HAP应用
 
@@ -233,6 +200,7 @@ hdc -t ${SN} shell aa start -a EntryAbility -b com.example.naticvetestdemo --ps 
 ```
 
 >**参数说明**：
+>
 > - `float16_input_t_is_finite.bin`：输入数据文件
 > - `is_finite_3_6_5_float16.omc`：omc算子模型文件
 > - 推理完成后，结果输出至 `output0.bin`文件
@@ -240,16 +208,13 @@ hdc -t ${SN} shell aa start -a EntryAbility -b com.example.naticvetestdemo --ps 
 ### 7.5卸载HAP
 
 ```bash
-# 通过hdc安装hap包
+# 通过hdc卸载hap包
 hdc -t ${SN} uninstall com.example.naticvetestdemo
 ```
 
-
 ---
 
-
 ## 附录：变量说明
-
 
 | 变量名                    |说明|      示例值    |
 |--------------------------|-----|------------------------|

@@ -1,4 +1,6 @@
-## HDC_Sobel_Demo  -- 模型推理
+# HDC_Sobel_Demo  -- 模型推理
+
+简体中文 | [English](readme_cn_en.md)
 
 ## 介绍
 
@@ -12,9 +14,10 @@
 
 |             **主界面**             |              **结果**              | **下一张图片**                    |   |
 |:-------------------------------:|:--------------------------------:|------------------------------|---|
-| ![](screenshots/sobel_pre.jpeg) | ![](screenshots/sobel_finished.jpeg) |![](screenshots/sobel_next.jpeg) |   |
+| ![主界面](screenshots/sobel_pre.jpeg) | ![结果](screenshots/sobel_finished.jpeg) |![下一张图片](screenshots/sobel_next.jpeg) |   |
 
 使用说明：
+
 1. 使用DevEco构建应用前请将ATC转换后的omc模型文件放置到应用entry/src/main/resources/rawfile目录下，再进行应用构建和安装
 2. 在手机的主屏幕，点击“npu推理”，启动应用，自动加载模型，进行模型处理，将处理后的图片和模型处理时间展示出来
 3. 点击“cpu推理”，将图片交由CPU处理，将处理后的图片和cpu处理时间展示出来
@@ -22,7 +25,8 @@
 5. 退出应用时，自动卸载模型。
 
 ## 工程目录
-```
+
+```text
 └── entry/src/main                            // 代码区
     ├── cpp
     │    ├── types/libentry
@@ -52,30 +56,29 @@
 
 * OH_NN_ReturnCode HMS_HiAIOptions_SetBandMode(OH_NNCompilation* compilation, HiAI_BandMode bandMode)
 * HiAI_BandMode HMS_HiAIOptions_GetBandMode(const OH_NNCompilation* compilation)
-* OH_NN_ReturnCode HMS_HiAIOptions_SetModelDeviceOrder(OH_NNCompilation* compilation, HiAI_ExecuteDevice* executeDevices, size_t deviceCount);
+* OH_NN_ReturnCode HMS_HiAIOptions_SetModelDeviceOrder(OH_NNCompilation*compilation, HiAI_ExecuteDevice* executeDevices, size_t deviceCount);
 * HiAI_Compatibility HMS_HiAICompatibility_CheckFromBuffer(const void* data, size_t size);
 * OH_NN_ReturnCode OH_NNDevice_GetAllDevicesID(const size_t **allDevicesID, uint32_t *deviceCount);
 * OH_NN_ReturnCode OH_NNDevice_GetName(size_t deviceID, const char **name);
-* void *OH_NNTensor_GetDataBuffer(const NN_Tensor *tensor);
-* OH_NN_ReturnCode OH_NNTensor_GetSize(const NN_Tensor *tensor, size_t *size);
+* void *OH_NNTensor_GetDataBuffer(const NN_Tensor*tensor);
+* OH_NN_ReturnCode OH_NNTensor_GetSize(const NN_Tensor *tensor, size_t*size);
 * OH_NN_ReturnCode OH_NNTensor_Destroy(NN_Tensor **tensor);
-* OH_NNCompilation *OH_NNCompilation_ConstructWithOfflineModelBuffer(const void *modelBuffer, size_t modelSize);
+* OH_NNCompilation *OH_NNCompilation_ConstructWithOfflineModelBuffer(const void*modelBuffer, size_t modelSize);
 * void OH_NNCompilation_Destroy(OH_NNCompilation **compilation);
 * OH_NN_ReturnCode OH_NNCompilation_SetDevice(OH_NNCompilation *compilation, size_t deviceID);
 * void OH_NNCompilation_Destroy(OH_NNCompilation **compilation);
 * OH_NN_ReturnCode OH_NNCompilation_Build(OH_NNCompilation *compilation);
-* OH_NNExecutor *OH_NNExecutor_Construct(OH_NNCompilation *compilation);
-* OH_NN_ReturnCode OH_NNExecutor_GetInputCount(const OH_NNExecutor *executor, size_t *inputCount);
-* NN_TensorDesc *OH_NNExecutor_CreateInputTensorDesc(const OH_NNExecutor *executor, size_t index);
-* NN_Tensor *OH_NNTensor_Create(size_t deviceID, NN_TensorDesc *tensorDesc);
+* OH_NNExecutor *OH_NNExecutor_Construct(OH_NNCompilation*compilation);
+* OH_NN_ReturnCode OH_NNExecutor_GetInputCount(const OH_NNExecutor *executor, size_t*inputCount);
+* NN_TensorDesc *OH_NNExecutor_CreateInputTensorDesc(const OH_NNExecutor*executor, size_t index);
+* NN_Tensor *OH_NNTensor_Create(size_t deviceID, NN_TensorDesc*tensorDesc);
 * OH_NN_ReturnCode OH_NNTensorDesc_Destroy(NN_TensorDesc **tensorDesc);
-* OH_NN_ReturnCode OH_NNExecutor_GetOutputCount(const OH_NNExecutor *executor, size_t *outputCount);
-* NN_TensorDesc *OH_NNExecutor_CreateOutputTensorDesc(const OH_NNExecutor *executor, size_t index);
-* OH_NN_ReturnCode OH_NNExecutor_RunSync(OH_NNExecutor *executor, NN_Tensor *inputTensor[], size_t inputCount, NN_Tensor *outputTensor[], size_t outputCount);
+* OH_NN_ReturnCode OH_NNExecutor_GetOutputCount(const OH_NNExecutor *executor, size_t*outputCount);
+* NN_TensorDesc *OH_NNExecutor_CreateOutputTensorDesc(const OH_NNExecutor*executor, size_t index);
+* OH_NN_ReturnCode OH_NNExecutor_RunSync(OH_NNExecutor *executor, NN_Tensor*inputTensor[], size_t inputCount, NN_Tensor *outputTensor[], size_t outputCount);
 * void OH_NNExecutor_Destroy(OH_NNExecutor **executor);
 
 调用OH_NNExecutor_RunSync等接口，传入想要分类的图片，得到识别结果，观察日志等。参考entry/src/main/ets/pages/Index.ets.
-
 
 ## 相关权限
 

@@ -4,7 +4,7 @@
 
 CANN（Compute Architecture for Neural Networks）是昇腾 AI 计算引擎，提供算子开发所需的工具链和运行时支持。
 
-- **安装包链接**：[cann包 链接](https://ascend.devcloud.huaweicloud.com/artifactory/cann-run-mirror/software/master/)（用最新日期的）
+- **安装包链接**：[cann包 链接](https://ascend.devcloud.huaweicloud.com/artifactory/cann-run-mirror/software/master/)（选择最新日期的版本）
 
 安装 cann-toolkit 包：
 
@@ -15,7 +15,7 @@ CANN（Compute Architecture for Neural Networks）是昇腾 AI 计算引擎，�
 
 ## 1.2 安装 910b ops 算子包
 
-**必须安装**，否则 ATC 会报 `E10501: Data op IR not registered`（内置算子 IR 缺失）。
+**必须安装**，否则ATC会报 `E10501: Data op IR not registered`（内置算子 IR 缺失）。
 
 ```bash
 # 安装 910b ops 包（版本需与 toolkit 匹配，同样取最新日期的）
@@ -31,7 +31,7 @@ export CANN_INSTALL_PATH=/xxx/Ascend  # 替换为实际安装路径
 source "${CANN_INSTALL_PATH}/cann/set_env.sh"
 ```
 
-# 2. 注册安装 pypto 自定义算子
+## 2. 注册安装 pypto 自定义算子
 
 以下示例源码位于 PyPTO 仓库的 `examples/03_advanced/exported_custom_op_litenpu/onnx/add`，先克隆 PyPTO 并进入样例目录：
 
@@ -40,11 +40,11 @@ git clone https://gitcode.com/cann/pypto.git
 cd pypto/examples/03_advanced/exported_custom_op_litenpu
 ```
 
-## 2.1 kernel.py
+### 2.1 kernel.py
 
 pypto kernel 函数：
 
-```bash
+```python
 import pypto
 
 
@@ -59,13 +59,13 @@ def add_kernel(
     output.move(input0 + input1)
 ```
 
-## 2.2 export_demo.py
+### 2.2 export_demo.py
 
 修改原本基于 torch 的 Python 脚本，将普通的算子替换为 pypto 的自定义算子，并导出 ONNX 文件。
 
 **定义 pypto 自定义算子函数：**
 
-```bash
+```python
 import argparse
 import os
 import pathlib as _pl
@@ -116,9 +116,9 @@ if __name__ == "__main__":
 
 代码详见[链接](https://gitcode.com/cann/pypto/blob/master/tools/exported_custom_op_litenpu/deploy/build_so_and_setup.py)。
 
-# 3. ATC 转换
+## 3. ATC 转换
 
-在注册安装好 pypto 自定义算子之后，可以使用 ATC 工具将 ONNX 编译成 omc 文件，用于上板验证。
+在注册安装好pypto自定义算子之后，可以使用ATC工具将ONNX编译成omc文件（麒麟平台离线模型格式），用于上板验证。
 
 ```bash
 export CANN_INSTALL_PATH=/xxx/Ascend   # CANN 包的安装路径
@@ -139,4 +139,4 @@ atc --model=tmp/model.onnx \
     --soc_version=KirinX90 > atc.log 2>&1
 ```
 
-> 注意：  `--output` 无需写后缀，工具会自动生成 `model_pto.omc`。
+> 注意：`--output` 无需写后缀，工具会自动生成 `model_pto.omc`。

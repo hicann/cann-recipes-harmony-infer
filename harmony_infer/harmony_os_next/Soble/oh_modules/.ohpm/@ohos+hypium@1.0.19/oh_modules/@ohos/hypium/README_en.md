@@ -1,6 +1,7 @@
 # arkXtest
 
 ## Introduction
+
 arkXtest, the automated test framework of OpenHarmony, consists of the JS unit test framework (JsUnit) and UI test framework (UiTest).
 
 JsUnit provides APIs for writing test cases for system or application interfaces, executing unit test cases, and generating test reports.
@@ -9,12 +10,14 @@ UiTest provides simple and easy-to-use APIs for locating and operating UI compon
 
 ## Directory Structure
 
-```
+```text
 arkXtest 
   |-----jsunit  Unit test framework
   |-----uitest UI test framework
 ```
+
 ## Constraints
+
 The initial APIs of this module are supported since API version 8. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 
 ## JsUnit Features
@@ -28,7 +31,7 @@ The initial APIs of this module are supported since API version 8. Newly added A
 
 ### How to Use
 
-####  Basic Process Support
+#### Basic Process Support
 
 Test cases use the common syntax in the industry. **describe** defines a test suite, and **it** specifies a test case.
 
@@ -71,12 +74,9 @@ export default async function abilityTest() {
 }
 ```
 
-
-
-####  Assertion Library
+#### Assertion Library
 
 Available APIs:
-
 
 | No.  | API              | Description                                                  |
 | :--- | :--------------- | ------------------------------------------------------------ |
@@ -125,14 +125,13 @@ export default async function abilityTest() {
 }
 ```
 
-
 #### Mock
 
 ##### Constraints
 
 JsUnit provides the mock capability since npm [1.0.1](https://repo.harmonyos.com/#/en/application/atomService/@ohos%2Fhypium). You must modify the npm version in **package.info** of the source code project before using the mock capability.
 
--  **Available APIs**
+- **Available APIs**
 
 | No. | API | Description|
 | --- | --- | --- |
@@ -159,7 +158,7 @@ JsUnit provides the mock capability since npm [1.0.1](https://repo.harmonyos.com
 | 21 | ignoreMock(obj, method) | Restores the mocked function in the object. This API is valid for mocked functions.|
 | 22 | clearAll() | Clears all data and memory after the test cases are complete.|
 
--  **Examples**
+- **Examples**
 
 You can refer to the following examples to import the mock module and write test cases.
 
@@ -210,6 +209,7 @@ export default function ActsAbilityTest() {
     });
 }
 ```
+
 - **NOTICE**<br>
 In `when(mockfunc)('test').afterReturn('1');`, `('test')` is the value to pass in the mocked function. Currently, only one parameter is supported. `afterReturn('1')` is the expected return value. The expected value is returned only when `('test')` is passed in.
 
@@ -261,7 +261,6 @@ export default function ActsAbilityTest() {
 ```
 
 Example 3: Set the parameter type to **any**, that is, allow any parameter value except **undefine** and **null**.
-
 
 - **NOTICE**<br>
 The **ArgumentMatchers** class, for example, **ArgumentMatchers.any**, must be imported.
@@ -361,6 +360,7 @@ export default function ActsAbilityTest() {
 ```
 
 Example 5: Set the parameter type to **matchRegexs (Regex)**.
+
 ```javascript
 import {describe, expect, it, MockKit, when, ArgumentMatchers} from '@ohos/hypium';
 
@@ -406,6 +406,7 @@ export default function ActsAbilityTest() {
 ```
 
 Example 6: Use **verify()**.
+
 ```javascript
 import {describe, expect, it, MockKit, when} from '@ohos/hypium';
 
@@ -459,6 +460,7 @@ export default function ActsAbilityTest() {
 ```
 
 Example 7: Use **ignoreMock(obj, method)**.
+
 ```javascript
 import {describe, expect, it, MockKit, when, ArgumentMatchers} from '@ohos/hypium';
 
@@ -559,7 +561,6 @@ export default function ActsAbilityTest() {
     });
 }
 ```
-
 
 Example 9: Use **afterThrow(msg)**.
 
@@ -671,7 +672,6 @@ export default function ActsAbilityTest() {
 }
 ```
 
-
 Example 12: Verify **times(count)**.
 
 ```javascript
@@ -712,7 +712,6 @@ export default function ActsAbilityTest() {
     });
 }
 ```
-
 
 Example 13: Verify **atLeast(count)**.
 
@@ -769,28 +768,28 @@ The execution times of test cases and the parameters passed in each time are det
 
 ```json
 {
-	"suites": [{
-		"describe": ["actsAbilityTest"],
-		"stress": 2,
-		"params": {
-			"suiteParams1": "suiteParams001",
-			"suiteParams2": "suiteParams002"
-		},
-		"items": [{
-			"it": "testDataDriverAsync",
-			"stress": 2,
-			"params": [{
-				"name": "tom",
-				"value": 5
-			}, {
-				"name": "jerry",
-				"value": 4
-			}]
-		}, {
-			"it": "testDataDriver",
-			"stress": 3
-		}]
-	}]
+ "suites": [{
+  "describe": ["actsAbilityTest"],
+  "stress": 2,
+  "params": {
+   "suiteParams1": "suiteParams001",
+   "suiteParams2": "suiteParams002"
+  },
+  "items": [{
+   "it": "testDataDriverAsync",
+   "stress": 2,
+   "params": [{
+    "name": "tom",
+    "value": 5
+   }, {
+    "name": "jerry",
+    "value": 4
+   }]
+  }, {
+   "it": "testDataDriver",
+   "stress": 3
+  }]
+ }]
 }
 ```
 
@@ -859,11 +858,10 @@ import {UiDriver,BY,UiComponent,Uiwindow,MatchPattern} from '@ohos.uitest'
 ```
 
 > **NOTICE**<br>
+>
 > - All APIs provided by the `By` class are synchronous. You can use `builder` to call the APIs in chain mode to construct component filtering conditions.
 > - All the APIs provided by the `UiDriver` and `UiComponent` classes are asynchronous (in `Promise` mode), and `await` must be used.
 > - All UI test cases must be written in the asynchronous syntax and comply with the asynchronous test case specifications of JsUnit.
-
-   
 
 Import the `By`, `UiDriver`, and `UiComponent` classes to the test case file, and then call the APIs to write test cases.
 
@@ -894,15 +892,15 @@ As the main entry to UiTest, the `UiDriver` class provides APIs for component ma
 
 | No.  | API                                                          | Description                |
 | ---- | ------------------------------------------------------------ | ------------------------ |
-| 1    | create():Promise<UiDriver>                                   | Creates a **UiDriver** object. This API is a static method.|
-| 2    | findComponent(b:By):Promise<UiComponent>                     | Searches for a component.          |
-| 3    | pressBack():Promise<void>                                    | Presses the BACK button.            |
-| 4    | click(x:number, y:number):Promise<void>                      | Clicks a specific point based on the given coordinates.      |
-| 5    | swipe(x1:number, y1:number, x2:number, y2:number):Promise<void> | Swipes based on the given coordinates.      |
-| 6    | assertComponentExist(b:By):Promise<void>                     | Asserts that the component matching the given attributes exists on the current page.    |
-| 7    | delayMs(t:number):Promise<void>                              | Delays this **UiDriver** object for the specified duration.                  |
-| 8    | screenCap(s:path):Promise<void>                              | Captures the current screen.                  |
-| 9    | findWindow(filter: WindowFilter): Promise<UiWindow>          | Searches for a window.          |
+| 1    | `create():Promise<UiDriver>`                                   | Creates a **UiDriver** object. This API is a static method.|
+| 2    | `findComponent(b:By):Promise<UiComponent>`                     | Searches for a component.          |
+| 3    | `pressBack():Promise<void>`                                    | Presses the BACK button.            |
+| 4    | `click(x:number, y:number):Promise<void>`                      | Clicks a specific point based on the given coordinates.      |
+| 5    | `swipe(x1:number, y1:number, x2:number, y2:number):Promise<void>` | Swipes based on the given coordinates.      |
+| 6    | `assertComponentExist(b:By):Promise<void>`                     | Asserts that the component matching the given attributes exists on the current page.    |
+| 7    | `delayMs(t:number):Promise<void>`                              | Delays this **UiDriver** object for the specified duration.                  |
+| 8    | `screenCap(s:path):Promise<void>`                              | Captures the current screen.                  |
+| 9    | `findWindow(filter: WindowFilter): Promise<UiWindow>`          | Searches for a window.          |
 
 **assertComponentExist()** is an assertion API, which is used to assert that the target component exists on the current page. If the component does not exist, a JS exception will be thrown, causing the test case to fail.
 
@@ -925,7 +923,7 @@ export default async function abilityTest() {
 }
 ```
 
-For details about the APIs of `UiDriver`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiDriver](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis/js-apis-uitest.md#uidriver).
+For details about the APIs of `UiDriver`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiDriver](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis-test-kit/js-apis-uitest.md#uidriver).
 
 ### Using By
 
@@ -939,7 +937,7 @@ UiTest provides a wide range of UI component feature description APIs in the `By
 | ---- | ---------------------------------- | ------------------------------------------------ |
 | 1    | id(i:number):By                    | Specifies the component ID.                                    |
 | 2    | text(t:string, p?:MatchPattern):By | Specifies the component text. You can specify the match pattern.                  |
-| 3    | type(t:string)):By                 | Specifies the component type.                                  |
+| 3    | type(t:string):By                 | Specifies the component type.                                  |
 | 4    | enabled(e:bool):By                 | Specifies the component state, which can be enabled or disabled.                              |
 | 5    | clickable(c:bool):By               | Specifies the clickable status of the component.                            |
 | 6    | focused(f:bool):By                 | Specifies the focused status of the component.                              |
@@ -950,7 +948,7 @@ UiTest provides a wide range of UI component feature description APIs in the `By
 
 The `text` attribute supports match patterns `MatchPattern.EQUALS`, `MatchPattern.CONTAINS`, `MatchPattern.STARTS_WITH`, and `MatchPattern.ENDS_WITH`. The default match pattern is `MatchPattern.EQUALS`.
 
-For details about the APIs of `By`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [By](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis/js-apis-uitest.md#by).
+For details about the APIs of `By`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [By](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis-test-kit/js-apis-uitest.md#by).
 
 #### Absolute Positioning of a Component
 
@@ -976,7 +974,7 @@ let txt = await driver.findComponent(BY.text("hello", MatchPattern.CONTAINS))
 
 `By.text()` passes the second parameter `MatchPattern.CONTAINS` to specify the matching rule. The default rule is `MatchPattern.EQUALS`, that is, the text attribute of the target component must be equal to the specified value.
 
-####  Relative Positioning of a Component
+#### Relative Positioning of a Component
 
 Example 1: Search for the switch component `ResourceTable.Id_switch` following the text component `Item3_3`.
 
@@ -996,15 +994,15 @@ The `UiComponent` class represents a UI component, which can be located by using
 
 | No.  | API                               | Description                                      |
 | ---- | --------------------------------- | ---------------------------------------------- |
-| 1    | click():Promise<void>             | Clicks the component.                                  |
-| 2    | inputText(t:string):Promise<void> | Inputs text into the component. This API is applicable to text box components.          |
-| 3    | scrollSearch(s:By):Promise<bool>  | Scrolls on this component to search for the target component. This API is applicable to the **List** components.|
-| 4    | getText():Promise<string>         | Obtains the component text.                                |
-| 5    | getId():Promise<number>           | Obtains the component ID.                                  |
-| 6    | getType():Promise<string>         | Obtains the component type.                                |
-| 7    | isEnabled():Promise<bool>         | Obtains the component state, which can be enabled or disabled.                            |
+| 1    | `click():Promise<void>`             | Clicks the component.                                  |
+| 2    | `inputText(t:string):Promise<void>` | Inputs text into the component. This API is applicable to text box components.          |
+| 3    | `scrollSearch(s:By):Promise<bool>`  | Scrolls on this component to search for the target component. This API is applicable to the **List** components.|
+| 4    | `getText():Promise<string>`         | Obtains the component text.                                |
+| 5    | `getId():Promise<number>`           | Obtains the component ID.                                  |
+| 6    | `getType():Promise<string>`         | Obtains the component type.                                |
+| 7    | `isEnabled():Promise<bool>`         | Obtains the component state, which can be enabled or disabled.                            |
 
-For details about the APIs of `UiComponent`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiComponent](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis/js-apis-uitest.md#uicomponent).
+For details about the APIs of `UiComponent`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiComponent](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis-test-kit/js-apis-uitest.md#uicomponent).
 
 Example 1: Click a component.
 
@@ -1034,6 +1032,7 @@ Example 4: Input text in a text box.
 let editText = await driver.findComponent(BY.type('InputText'))
 await editText.inputText("user_name")
 ```
+
 ### Using UiWindow
 
 The `UiWindow` class represents a UI window, which can be located by using `UiDriver.findWindow(by)`. You can use the instance provided by this class to obtain window attributes, drag a window, and adjust the window size.
@@ -1042,15 +1041,15 @@ The `UiWindow` class represents a UI window, which can be located by using `UiDr
 
 | No.  | API                                                          | Description                                          |
 | ---- | ------------------------------------------------------------ | -------------------------------------------------- |
-| 1    | getBundleName(): Promise<string>                             | Obtains the bundle name of the window.                            |
-| 2    | getTitle(): Promise<string>                                  | Obtains the window title.                                |
-| 3    | focus(): Promise<bool>                                       | Gives focus to the current window.                            |
-| 4    | moveTo(x: number, y: number): Promise<bool>;                 | Moves the current window to the specified position. This API is applicable to the windows that can be moved.|
-| 5    | resize(wide: number, height: number, direction: ResizeDirection): Promise<bool> | Adjusts the window size. This API is applicable to the windows that can be resized.        |
-| 6    | split(): Promise<bool>                                       | Splits the current window. This API is applicable to the windows that support split-screen mode.  |
-| 7    | close(): Promise<bool>                                       | Closes the current window.                                    |
+| 1    | `getBundleName(): Promise<string>`                             | Obtains the bundle name of the window.                            |
+| 2    | `getTitle(): Promise<string>`                                  | Obtains the window title.                                |
+| 3    | `focus(): Promise<bool>`                                       | Gives focus to the current window.                            |
+| 4    | `moveTo(x: number, y: number): Promise<bool>`                 | Moves the current window to the specified position. This API is applicable to the windows that can be moved.|
+| 5    | `resize(wide: number, height: number, direction: ResizeDirection): Promise<bool>` | Adjusts the window size. This API is applicable to the windows that can be resized.        |
+| 6    | `split(): Promise<bool>`                                       | Splits the current window. This API is applicable to the windows that support split-screen mode.  |
+| 7    | `close(): Promise<bool>`                                       | Closes the current window.                                    |
 
-For details about the APIs of `UiWindow`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiWindow](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis/js-apis-uitest.md#uiwindow9).
+For details about the APIs of `UiWindow`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiWindow](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis-test-kit/js-apis-uitest.md#uiwindow9).
 
 Example 1: Obtain the window attributes.
 
@@ -1081,6 +1080,7 @@ await window.close()
 >```shell
 > hdc_std shell param set persist.ace.testmode.enabled 1
 >```
+>
 ### Building UiTest
 
 > UiTest is not built with OpenHarmony 3.1 Release and needs to be manually built.
@@ -1092,6 +1092,7 @@ If you want to modify UiTest code and verify the modification, use the following
 ```shell
 ./build.sh --product-name rk3568 --build-target uitestkit
 ```
+
 #### Sending UiTest
 
 ```shell

@@ -1,6 +1,7 @@
 # arkXtest
 
 ## Introduction
+
 arkXtest, the automated test framework of OpenHarmony, consists of the JS unit test framework (JsUnit) and UI test framework (UiTest).
 
 JsUnit provides APIs for writing test cases for system or application interfaces, executing unit test cases, and generating test reports.
@@ -9,12 +10,14 @@ UiTest provides simple and easy-to-use APIs for locating and operating UI compon
 
 ## Directory Structure
 
-```
+```text
 arkXtest 
   |-----jsunit  Unit test framework
   |-----uitest UI test framework
 ```
+
 ## Constraints
+
 The initial APIs of this module are supported since API version 8. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 
 ## JsUnit Features
@@ -28,7 +31,7 @@ The initial APIs of this module are supported since API version 8. Newly added A
 
 ### How to Use
 
-####  Basic Process Support
+#### Basic Process Support
 
 Test cases use the common syntax in the industry. **describe** defines a test suite, and **it** specifies a test case.
 
@@ -71,12 +74,9 @@ export default async function abilityTest() {
 }
 ```
 
-
-
-####  Assertion Library
+#### Assertion Library
 
 Available APIs:
-
 
 | No.  | API              | Description                                                  |
 | :--- | :--------------- | ------------------------------------------------------------ |
@@ -125,14 +125,13 @@ export default async function abilityTest() {
 }
 ```
 
-
 #### Mock
 
 ##### Constraints
 
 JsUnit provides the mock capability since npm [1.0.1](https://repo.harmonyos.com/#/en/application/atomService/@ohos%2Fhypium). You must modify the npm version in **package.info** of the source code project before using the mock capability.
 
--  **Available APIs**
+- **Available APIs**
 
 | No. | API | Description|
 | --- | --- | --- |
@@ -159,7 +158,7 @@ JsUnit provides the mock capability since npm [1.0.1](https://repo.harmonyos.com
 | 21 | ignoreMock(obj, method) | Restores the mocked function in the object. This API is valid for mocked functions.|
 | 22 | clearAll() | Clears all data and memory after the test cases are complete.|
 
--  **Examples**
+- **Examples**
 
 You can refer to the following examples to import the mock module and write test cases.
 
@@ -210,6 +209,7 @@ export default function ActsAbilityTest() {
     });
 }
 ```
+
 - **NOTICE**<br>
 In `when(mockfunc)('test').afterReturn('1');`, `('test')` is the value to pass in the mocked function. Currently, only one parameter is supported. `afterReturn('1')` is the expected return value. The expected value is returned only when `('test')` is passed in.
 
@@ -261,7 +261,6 @@ export default function ActsAbilityTest() {
 ```
 
 Example 3: Set the parameter type to **any**, that is, allow any parameter value except **undefine** and **null**.
-
 
 - **NOTICE**<br>
 The **ArgumentMatchers** class, for example, **ArgumentMatchers.any**, must be imported.
@@ -361,6 +360,7 @@ export default function ActsAbilityTest() {
 ```
 
 Example 5: Set the parameter type to **matchRegexs (Regex)**.
+
 ```javascript
 import {describe, expect, it, MockKit, when, ArgumentMatchers} from '@ohos/hypium';
 
@@ -406,6 +406,7 @@ export default function ActsAbilityTest() {
 ```
 
 Example 6: Use **verify()**.
+
 ```javascript
 import {describe, expect, it, MockKit, when} from '@ohos/hypium';
 
@@ -459,6 +460,7 @@ export default function ActsAbilityTest() {
 ```
 
 Example 7: Use **ignoreMock(obj, method)**.
+
 ```javascript
 import {describe, expect, it, MockKit, when, ArgumentMatchers} from '@ohos/hypium';
 
@@ -559,7 +561,6 @@ export default function ActsAbilityTest() {
     });
 }
 ```
-
 
 Example 9: Use **afterThrow(msg)**.
 
@@ -671,7 +672,6 @@ export default function ActsAbilityTest() {
 }
 ```
 
-
 Example 12: Verify **times(count)**.
 
 ```javascript
@@ -712,7 +712,6 @@ export default function ActsAbilityTest() {
     });
 }
 ```
-
 
 Example 13: Verify **atLeast(count)**.
 
@@ -769,28 +768,28 @@ The execution times of test cases and the parameters passed in each time are det
 
 ```json
 {
-	"suites": [{
-		"describe": ["actsAbilityTest"],
-		"stress": 2,
-		"params": {
-			"suiteParams1": "suiteParams001",
-			"suiteParams2": "suiteParams002"
-		},
-		"items": [{
-			"it": "testDataDriverAsync",
-			"stress": 2,
-			"params": [{
-				"name": "tom",
-				"value": 5
-			}, {
-				"name": "jerry",
-				"value": 4
-			}]
-		}, {
-			"it": "testDataDriver",
-			"stress": 3
-		}]
-	}]
+ "suites": [{
+  "describe": ["actsAbilityTest"],
+  "stress": 2,
+  "params": {
+   "suiteParams1": "suiteParams001",
+   "suiteParams2": "suiteParams002"
+  },
+  "items": [{
+   "it": "testDataDriverAsync",
+   "stress": 2,
+   "params": [{
+    "name": "tom",
+    "value": 5
+   }, {
+    "name": "jerry",
+    "value": 4
+   }]
+  }, {
+   "it": "testDataDriver",
+   "stress": 3
+  }]
+ }]
 }
 ```
 
@@ -839,9 +838,164 @@ export default function abilityTest() {
 }
 ```
 
+#### Special Capabilities
+
+This capability is triggered by entering the `aa test` command in the cmd window, and different functions are triggered by setting execution parameters. In addition, different test application models and compilation modes correspond to different `aa test` commands. For details, see the [Automated Test Framework Usage Guide](https://gitee.com/openharmony/arkXtest).
+
+- **Filtering Capability**
+
+  1、Filter by Test Case Attributes
+
+  You can use the `Level`, `Size`, and `TestType` objects provided by hypium to tag test cases to distinguish the level, granularity, and test type of test cases. The field meanings and code are as follows:
+
+  | Key      | Description          | Value Range                                                  |
+  | -------- | -------------------- | ------------------------------------------------------------ |
+  | level    | Test case level      | "0","1","2","3","4", for example: -s level 1                 |
+  | size     | Test case granularity | "small","medium","large", for example: -s size small        |
+  | testType | Test case type       | "function","performance","power","reliability","security","global","compatibility","user","standard","safety","resilience", for example: -s testType function |
+
+  Example code:
+
+  ```javascript
+  import { describe, it, expect, TestType, Size, Level } from '@ohos/hypium';
+  
+  export default function attributeTest() {
+      describe('attributeTest', function () {
+          it("testAttributeIt", TestType.FUNCTION | Size.SMALLTEST | Level.LEVEL0, function () {
+              console.info('Hello Test');
+          })
+      })
+  }
+  ```
+
+  Example command:
+
+  ```shell
+  hdc shell aa test -b xxx -m xxx -s unittest OpenHarmonyTestRunner -s testType function -s size small -s level 0
+  ```
+
+  This command filters and runs the test cases in the test application that simultaneously meet the three conditions: the test type is "function", the granularity is "small", and the level is "0".
+
+  2、Filter by Test Suite/Test Case Name
+
+  hypium can run specific test cases by specifying the test suite and test case names. Connect the test suite and case names with "#", and separate multiple names with a comma (,).
+
+  | Key      | Description                            | Value Range                                                  |
+  | -------- | -------------------------------------- | ------------------------------------------------------------ |
+  | class    | Test suite and test cases to run       | ${describeName}#${itName}, ${describeName}, for example: -s class attributeTest#testAttributeIt |
+  | notClass | Test suite and test cases not to run   | ${describeName}#${itName}, ${describeName}, for example: -s notClass attributeTest#testAttribut |
+
+  Example code:
+
+  ```javascript
+  import { describe, it, expect, TestType, Size, Level } from '@ohos/hypium';
+  
+  export default function attributeTest() {
+      describe('describeTest_000', function () {
+          it("testIt_00", TestType.FUNCTION | Size.SMALLTEST | Level.LEVEL0, function () {
+              console.info('Hello Test');
+          })
+          
+          it("testIt_01", TestType.FUNCTION | Size.SMALLTEST | Level.LEVEL0, function () {
+              console.info('Hello Test');
+          })
+      })
+      
+      describe('describeTest_001', function () {
+          it("testIt_02", TestType.FUNCTION | Size.SMALLTEST | Level.LEVEL0, function () {
+              console.info('Hello Test');
+          })
+      })
+  }
+  ```
+
+  Example command 1:
+
+  ```shell
+  hdc shell aa test -b xxx -m xxx -s unittest OpenHarmonyTestRunner -s class describeTest_000#testIt_00,describeTest_001
+  ```
+
+  This command runs all test cases in the "describeTest_001" test suite and the "testIt_00" test case in the "describeTest_000" test suite.
+
+  Example command 2:
+
+  ```shell
+  hdc shell aa test -b xxx -m xxx -s unittest OpenHarmonyTestRunner -s notClass describeTest_000#testIt_01
+  ```
+
+  This command does not run the "testIt_01" test case in the "describeTest_000" test suite.
+
+- **Random Execution**
+
+  Makes test suites and test cases execute in random order, for stability testing.
+
+  | Key    | Description                                            | Value Range                                    |
+  | ------ | ------------------------------------------------------ | ---------------------------------------------- |
+  | random | @since1.0.3, random execution of test suites and test cases | true; defaults to false if not passed, for example: -s random true |
+
+  Example command:
+
+  ```shell
+  hdc shell aa test -b xxx -m xxx -s unittest OpenHarmonyTestRunner -s dryRun true
+  ```
+
+- **Stress Testing**
+
+  Specifies the number of times the test cases are executed, for stress testing.
+
+  | Key    | Description                                          | Value Range                  |
+  | ------ | ---------------------------------------------------- | ------------------------------ |
+  | stress | @since1.0.5, specifies the number of times the test cases are executed | Positive integer, for example: -s stress 1000 |
+
+  Example command:
+
+  ```shell
+  hdc shell aa test -b xxx -m xxx -s unittest OpenHarmonyTestRunner -s stress 1000
+  ```
+
+- **Test Case Timeout Setting**
+
+  Specifies the timeout period for test case execution. If the actual time consumed by a test case exceeds the timeout period, the test case throws a "timeout" exception and the test case result shows "excute timeout XXX".
+
+  | Key     | Description                            | Value Range                                        |
+  | ------- | -------------------------------------- | ---------------------------------------------------- |
+  | timeout | Specifies the timeout period for test case execution | Positive integer (unit: ms), default: 5000, for example: -s timeout 15000 |
+
+  Example command:
+
+  ```shell
+  hdc shell aa test -b xxx -m xxx -s unittest OpenHarmonyTestRunner -s timeout 15000
+  ```
+
+- **Break-on-Error Mode**
+
+  | Key          | Description                                                  | Value Range                                        |
+  | ------------ | ------------------------------------------------------------ | ---------------------------------------------------- |
+  | breakOnError | @since1.0.6, break-on-error mode: when a test case assertion fails or an error occurs, exits the test execution process | true; defaults to false if not passed, for example: -s breakOnError true |
+
+  Example command:
+
+  ```shell
+  hdc shell aa test -b xxx -m xxx -s unittest OpenHarmonyTestRunner -s breakOnError true
+  ```
+
+- **Output of Test Case Information in a Test Suite**
+
+  Outputs information about the test cases to be executed in the test application.
+
+  | Key    | Description                              | Value Range                                  |
+  | ------ | ---------------------------------------- | ---------------------------------------------- |
+  | dryRun | Displays the complete set of test case information to be executed | true; defaults to false if not passed, for example: -s dryRun true |
+
+  Example command:
+
+  ```shell
+  hdc shell aa test -b xxx -m xxx -s unittest OpenHarmonyTestRunner -s dryRun true
+  ```
+
 ### How to Use
 
-JsUnit is released as an npm (hypium) package at the [service component official website](https://repo.harmonyos.com/#/en/application/atomService/@ohos%2Fhypium). You can download Deveco Studio, configure dependencies in the application project, and use JsUnit. For details about how to create a test project and execute test scripts, see the [OpenHarmony Test Framework](https://developer.harmonyos.com/en/docs/documentation/doc-guides/ohos-openharmony-test-framework-0000001267284568).
+JsUnit is released as an npm (hypium) package at the [service component official website](https://repo.harmonyos.com/#/en/application/atomService/@ohos%2Fhypium). You can download Deveco Studio, configure dependencies in the application project, and use JsUnit. For details about how to create a test project and execute test scripts, see the [OpenHarmony Test Framework](https://developer.harmonyos.com/en/docs/documentation/doc-guides/ohos-openharmony-test-framework-0000001263160453).
 
 ## UiTest Features
 
@@ -859,11 +1013,10 @@ import {UiDriver,BY,UiComponent,Uiwindow,MatchPattern} from '@ohos.uitest'
 ```
 
 > **NOTICE**<br>
+>
 > - All APIs provided by the `By` class are synchronous. You can use `builder` to call the APIs in chain mode to construct component filtering conditions.
 > - All the APIs provided by the `UiDriver` and `UiComponent` classes are asynchronous (in `Promise` mode), and `await` must be used.
 > - All UI test cases must be written in the asynchronous syntax and comply with the asynchronous test case specifications of JsUnit.
-
-   
 
 Import the `By`, `UiDriver`, and `UiComponent` classes to the test case file, and then call the APIs to write test cases.
 
@@ -894,15 +1047,15 @@ As the main entry to UiTest, the `UiDriver` class provides APIs for component ma
 
 | No.  | API                                                          | Description                |
 | ---- | ------------------------------------------------------------ | ------------------------ |
-| 1    | create():Promise<UiDriver>                                   | Creates a **UiDriver** object. This API is a static method.|
-| 2    | findComponent(b:By):Promise<UiComponent>                     | Searches for a component.          |
-| 3    | pressBack():Promise<void>                                    | Presses the BACK button.            |
-| 4    | click(x:number, y:number):Promise<void>                      | Clicks a specific point based on the given coordinates.      |
-| 5    | swipe(x1:number, y1:number, x2:number, y2:number):Promise<void> | Swipes based on the given coordinates.      |
-| 6    | assertComponentExist(b:By):Promise<void>                     | Asserts that the component matching the given attributes exists on the current page.    |
-| 7    | delayMs(t:number):Promise<void>                              | Delays this **UiDriver** object for the specified duration.                  |
-| 8    | screenCap(s:path):Promise<void>                              | Captures the current screen.                  |
-| 9    | findWindow(filter: WindowFilter): Promise<UiWindow>          | Searches for a window.          |
+| 1    | `create():Promise<UiDriver>`                                   | Creates a **UiDriver** object. This API is a static method.|
+| 2    | `findComponent(b:By):Promise<UiComponent>`                     | Searches for a component.          |
+| 3    | `pressBack():Promise<void>`                                    | Presses the BACK button.            |
+| 4    | `click(x:number, y:number):Promise<void>`                      | Clicks a specific point based on the given coordinates.      |
+| 5    | `swipe(x1:number, y1:number, x2:number, y2:number):Promise<void>` | Swipes based on the given coordinates.      |
+| 6    | `assertComponentExist(b:By):Promise<void>`                     | Asserts that the component matching the given attributes exists on the current page.    |
+| 7    | `delayMs(t:number):Promise<void>`                              | Delays this **UiDriver** object for the specified duration.                  |
+| 8    | `screenCap(s:path):Promise<void>`                              | Captures the current screen.                  |
+| 9    | `findWindow(filter: WindowFilter): Promise<UiWindow>`          | Searches for a window.          |
 
 **assertComponentExist()** is an assertion API, which is used to assert that the target component exists on the current page. If the component does not exist, a JS exception will be thrown, causing the test case to fail.
 
@@ -925,7 +1078,7 @@ export default async function abilityTest() {
 }
 ```
 
-For details about the APIs of `UiDriver`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiDriver](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis/js-apis-uitest.md#uidriver).
+For details about the APIs of `UiDriver`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiDriver](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis-test-kit/js-apis-uitest.md#driver9).
 
 ### Using By
 
@@ -950,7 +1103,7 @@ UiTest provides a wide range of UI component feature description APIs in the `By
 
 The `text` attribute supports match patterns `MatchPattern.EQUALS`, `MatchPattern.CONTAINS`, `MatchPattern.STARTS_WITH`, and `MatchPattern.ENDS_WITH`. The default match pattern is `MatchPattern.EQUALS`.
 
-For details about the APIs of `By`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [By](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis/js-apis-uitest.md#by).
+For details about the APIs of `By`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [By](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis-test-kit/js-apis-uitest.md#on9).
 
 #### Absolute Positioning of a Component
 
@@ -976,7 +1129,7 @@ let txt = await driver.findComponent(BY.text("hello", MatchPattern.CONTAINS))
 
 `By.text()` passes the second parameter `MatchPattern.CONTAINS` to specify the matching rule. The default rule is `MatchPattern.EQUALS`, that is, the text attribute of the target component must be equal to the specified value.
 
-####  Relative Positioning of a Component
+#### Relative Positioning of a Component
 
 Example 1: Search for the switch component `ResourceTable.Id_switch` following the text component `Item3_3`.
 
@@ -996,15 +1149,15 @@ The `UiComponent` class represents a UI component, which can be located by using
 
 | No.  | API                               | Description                                      |
 | ---- | --------------------------------- | ---------------------------------------------- |
-| 1    | click():Promise<void>             | Clicks the component.                                  |
-| 2    | inputText(t:string):Promise<void> | Inputs text into the component. This API is applicable to text box components.          |
-| 3    | scrollSearch(s:By):Promise<bool>  | Scrolls on this component to search for the target component. This API is applicable to the **List** components.|
-| 4    | getText():Promise<string>         | Obtains the component text.                                |
-| 5    | getId():Promise<number>           | Obtains the component ID.                                  |
-| 6    | getType():Promise<string>         | Obtains the component type.                                |
-| 7    | isEnabled():Promise<bool>         | Obtains the component state, which can be enabled or disabled.                            |
+| 1    | `click():Promise<void>`             | Clicks the component.                                  |
+| 2    | `inputText(t:string):Promise<void>` | Inputs text into the component. This API is applicable to text box components.          |
+| 3    | `scrollSearch(s:By):Promise<bool>`  | Scrolls on this component to search for the target component. This API is applicable to the **List** components.|
+| 4    | `getText():Promise<string>`         | Obtains the component text.                                |
+| 5    | `getId():Promise<number>`           | Obtains the component ID.                                  |
+| 6    | `getType():Promise<string>`         | Obtains the component type.                                |
+| 7    | `isEnabled():Promise<bool>`         | Obtains the component state, which can be enabled or disabled.                            |
 
-For details about the APIs of `UiComponent`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiComponent](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis/js-apis-uitest.md#uicomponent).
+For details about the APIs of `UiComponent`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiComponent](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis-test-kit/js-apis-uitest.md#component9).
 
 Example 1: Click a component.
 
@@ -1034,6 +1187,7 @@ Example 4: Input text in a text box.
 let editText = await driver.findComponent(BY.type('InputText'))
 await editText.inputText("user_name")
 ```
+
 ### Using UiWindow
 
 The `UiWindow` class represents a UI window, which can be located by using `UiDriver.findWindow(by)`. You can use the instance provided by this class to obtain window attributes, drag a window, and adjust the window size.
@@ -1042,15 +1196,15 @@ The `UiWindow` class represents a UI window, which can be located by using `UiDr
 
 | No.  | API                                                          | Description                                          |
 | ---- | ------------------------------------------------------------ | -------------------------------------------------- |
-| 1    | getBundleName(): Promise<string>                             | Obtains the bundle name of the window.                            |
-| 2    | getTitle(): Promise<string>                                  | Obtains the window title.                                |
-| 3    | focus(): Promise<bool>                                       | Gives focus to the current window.                            |
-| 4    | moveTo(x: number, y: number): Promise<bool>;                 | Moves the current window to the specified position. This API is applicable to the windows that can be moved.|
-| 5    | resize(wide: number, height: number, direction: ResizeDirection): Promise<bool> | Adjusts the window size. This API is applicable to the windows that can be resized.        |
-| 6    | split(): Promise<bool>                                       | Splits the current window. This API is applicable to the windows that support split-screen mode.  |
-| 7    | close(): Promise<bool>                                       | Closes the current window.                                    |
+| 1    | `getBundleName(): Promise<string>`                             | Obtains the bundle name of the window.                            |
+| 2    | `getTitle(): Promise<string>`                                  | Obtains the window title.                                |
+| 3    | `focus(): Promise<bool>`                                       | Gives focus to the current window.                            |
+| 4    | `moveTo(x: number, y: number): Promise<bool>`                  | Moves the current window to the specified position. This API is applicable to the windows that can be moved.|
+| 5    | `resize(wide: number, height: number, direction: ResizeDirection): Promise<bool>` | Adjusts the window size. This API is applicable to the windows that can be resized.        |
+| 6    | `split(): Promise<bool>`                                       | Splits the current window. This API is applicable to the windows that support split-screen mode.  |
+| 7    | `close(): Promise<bool>`                                       | Closes the current window.                                    |
 
-For details about the APIs of `UiWindow`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiWindow](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis/js-apis-uitest.md#uiwindow9).
+For details about the APIs of `UiWindow`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiWindow](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis-test-kit/js-apis-uitest.md#uiwindow9).
 
 Example 1: Obtain the window attributes.
 
@@ -1081,9 +1235,10 @@ await window.close()
 >```shell
 > hdc_std shell param set persist.ace.testmode.enabled 1
 >```
+>
 ### Building UiTest
 
-> UiTest is not built with OpenHarmony 3.1 Release and needs to be manually built.
+> UiTest is not built with OpenHarmony 3.1 Release and needs to be manually built. For details, see the [3.1 Release usage guide](https://gitee.com/openharmony/testfwk_arkxtest/blob/OpenHarmony-3.1-Release/README_zh.md#%E6%8E%A8%E9%80%81ui%E6%B5%8B%E8%AF%95%E6%A1%86%E6%9E%B6%E8%87%B3%E8%AE%BE%E5%A4%87).
 
 If you want to modify UiTest code and verify the modification, use the following commands.
 
@@ -1092,6 +1247,7 @@ If you want to modify UiTest code and verify the modification, use the following
 ```shell
 ./build.sh --product-name rk3568 --build-target uitestkit
 ```
+
 #### Sending UiTest
 
 ```shell
